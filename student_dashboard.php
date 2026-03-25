@@ -24,11 +24,11 @@ if (!$student) {
 </head>
 <body>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="view_courses.php">Browse Courses</a>
-        <a href="login.php" class="btn-logout">Logout</a>
-        <a href="logout.php" class="btn-logout">Logout</a>
-    </nav>
+    <a href="admin_dashboard.php">Admin Home</a>
+    <a href="courses.php">Add New Course</a>
+    <a href="view_courses.php">View All Courses</a>
+    <a href="login.php" class="btn-logout">Logout</a>
+</nav>
 
     <div class="container">
         <h2>Welcome back, <?php echo $student['first_name']; ?>!</h2>
