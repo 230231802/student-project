@@ -2,7 +2,6 @@
 include 'db.php';
 session_start();
 
-// Security: Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
@@ -11,7 +10,6 @@ if (!isset($_SESSION['user_id'])) {
 $uid = $_SESSION['user_id'];
 $email = $_SESSION['email'];
 
-// Identify if the user is a student or admin
 $isStudent = (strpos($email, '@mycput.ac.za') !== false || strpos($email, '@gmail.com') !== false);
 $isAdmin = (strpos($email, '@cput.ac.za') !== false && !$isStudent);
 ?>
@@ -58,13 +56,12 @@ $isAdmin = (strpos($email, '@cput.ac.za') !== false && !$isStudent);
                             <td>";
                     
                     if ($isStudent) {
-                        // Enroll button for students
+
                         echo "<a href='enroll_process.php?course_name=" . urlencode($row['course_name']) . "' 
                                  class='btn' style='background-color: #27ae60; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;'>
                                  Enroll
                               </a>";
                     } elseif ($isAdmin) {
-                        // Delete button for admins
                         echo "<a href='delete.php?delete_course={$row['course_id']}' 
                                  style='background-color: #e74c3c; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;'
                                  onclick=\"return confirm('Delete this course?')\">

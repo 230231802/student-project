@@ -6,7 +6,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $pass = mysqli_real_escape_string($conn, $_POST['password']);
 
-    // STEP 1: Check the Admin Table
     $admin_check = mysqli_query($conn, "SELECT * FROM admins WHERE email='$email' AND password='$pass'");
     
     if (mysqli_num_rows($admin_check) > 0) {
@@ -18,7 +17,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // STEP 2: Check the Student Table
     $student_check = mysqli_query($conn, "SELECT * FROM students WHERE email='$email' AND password='$pass'");
     
     if (mysqli_num_rows($student_check) > 0) {
@@ -29,7 +27,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: student_dashboard.php");
         exit();
     } else {
-        // STEP 3: No match found in either table
         echo "<script>alert('Invalid Email or Password. Please try again.'); window.location='login.php';</script>";
     }
 }

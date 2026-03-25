@@ -2,7 +2,6 @@
 include 'db.php'; 
 session_start(); 
 
-// SECURITY: If not an admin email, kick them out to login
 if (!isset($_SESSION['email']) || strpos($_SESSION['email'], '@cput.ac.za') === false || strpos($_SESSION['email'], '@mycput.ac.za') !== false) {
     header("Location: login.php");
     exit();
@@ -22,6 +21,7 @@ if (!isset($_SESSION['email']) || strpos($_SESSION['email'], '@cput.ac.za') === 
         <a href="courses.php">Add New Course</a>
         <a href="view_courses.php">View All Courses</a>
         <a href="login.php" class="btn-logout">Logout</a>
+        <a href="logout.php" class="btn-logout">Logout</a>
     </nav>
 
     <div class="container">
@@ -45,11 +45,9 @@ if (!isset($_SESSION['email']) || strpos($_SESSION['email'], '@cput.ac.za') === 
             </thead>
             <tbody>
                 <?php
-                // Fetching all students from the students table
                 $res = mysqli_query($conn, "SELECT * FROM students");
                 
                 while($row = mysqli_fetch_assoc($res)) {
-                    // Determine the status color: Red for Not Enrolled, Green for active
                     $statusColor = ($row['course_enrolled'] == 'Not Enrolled') ? 'red' : 'green';
                     
                     echo "<tr>

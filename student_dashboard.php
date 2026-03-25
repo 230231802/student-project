@@ -2,19 +2,15 @@
 include 'db.php';
 session_start();
 
-// 1. Security Check
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
 
 $uid = $_SESSION['user_id'];
-
-// 2. Fetch Student Data (CRITICAL: This must happen before the HTML)
 $res = mysqli_query($conn, "SELECT * FROM students WHERE student_id='$uid'");
 $student = mysqli_fetch_assoc($res);
 
-// 3. Handle the Case where no student is found
 if (!$student) {
     die("Error: Student record not found. Please log in again.");
 }
@@ -31,6 +27,7 @@ if (!$student) {
         <a href="index.html">Home</a>
         <a href="view_courses.php">Browse Courses</a>
         <a href="login.php" class="btn-logout">Logout</a>
+        <a href="logout.php" class="btn-logout">Logout</a>
     </nav>
 
     <div class="container">
